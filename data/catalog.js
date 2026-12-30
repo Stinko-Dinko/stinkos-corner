@@ -255,10 +255,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "fuck-you-knewave-decal",
@@ -524,10 +524,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "censored-eat-shit-long-decal",
@@ -783,10 +783,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "love-tucson-decal",
@@ -1042,10 +1042,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "cunt-decal",
@@ -1291,10 +1291,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "cat-heart-poop-decal",
@@ -1520,10 +1520,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "dog-heart-poop-decal",
@@ -1759,10 +1759,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "bird-poop-trail-decal",
@@ -1988,10 +1988,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "cat-poop-trail-decal",
@@ -2217,10 +2217,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "my-cat-thinks-you-suck-decal",
@@ -2456,10 +2456,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "eat-shit-stacked-decal",
@@ -2715,10 +2715,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "emoji-eat-shit-decal",
@@ -2967,10 +2967,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "bitch-script-decal",
@@ -3196,10 +3196,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "emoji-peach-decal",
@@ -3435,10 +3435,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "fuck-off-decal",
@@ -3684,10 +3684,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "poopin-guy-decal",
@@ -3923,10 +3923,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "asshole-cat-decal",
@@ -4152,10 +4152,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "my-dog-thinks-you-suck-decal",
@@ -4401,10 +4401,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "my-bird-thinks-you-suck-decal",
@@ -4630,10 +4630,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "fuck-off-street-sign-decal",
@@ -4859,10 +4859,10 @@ window.STINKOS_CATALOG = {
           "available": true
         }
       ],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 11,
+      "has_price": true
     },
     {
       "product_id": "magical-as-fuck-sticker-sheet",
@@ -4965,10 +4965,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 7,
+      "price_min": 7,
+      "price_max": 7.5,
+      "has_price": true
     },
     {
       "product_id": "hotdog-slut-sticker",
@@ -5080,10 +5080,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 8.5,
+      "has_price": true
     },
     {
       "product_id": "creampie-whore-sticker",
@@ -5185,10 +5185,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 8.5,
+      "has_price": true
     },
     {
       "product_id": "fuck-you-so-much-heart-sticker",
@@ -5290,10 +5290,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 8.5,
+      "has_price": true
     },
     {
       "product_id": "go-fuck-yourself-retro-sticker",
@@ -5395,10 +5395,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 8.5,
+      "has_price": true
     },
     {
       "product_id": "cunt-multicolor-lettering-sticker",
@@ -5500,10 +5500,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 8.5,
+      "has_price": true
     },
     {
       "product_id": "magical-as-fuck-unicorn-sticker",
@@ -5612,10 +5612,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 3,
+      "price_min": 3,
+      "price_max": 8.5,
+      "has_price": true
     },
     {
       "product_id": "zombie-attack-sticker-sheet",
@@ -5701,10 +5701,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 7,
+      "price_min": 7,
+      "price_max": 7.5,
+      "has_price": true
     },
     {
       "product_id": "sex-drugs-rock-n-roll-sticker-sheet",
@@ -5800,10 +5800,10 @@ window.STINKOS_CATALOG = {
         }
       ],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 7,
+      "price_min": 7,
+      "price_max": 7.5,
+      "has_price": true
     },
     {
       "product_id": "emoji-tongue-magnet",
@@ -5876,10 +5876,10 @@ window.STINKOS_CATALOG = {
       ],
       "finish_options": [],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 2,
+      "price_min": 2,
+      "price_max": 4,
+      "has_price": true
     },
     {
       "product_id": "fuck-off-rainbow-magnet",
@@ -5952,10 +5952,10 @@ window.STINKOS_CATALOG = {
       ],
       "finish_options": [],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 2,
+      "price_min": 2,
+      "price_max": 4,
+      "has_price": true
     },
     {
       "product_id": "poop-emoji-magnet",
@@ -6028,10 +6028,10 @@ window.STINKOS_CATALOG = {
       ],
       "finish_options": [],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 2,
+      "price_min": 2,
+      "price_max": 4,
+      "has_price": true
     },
     {
       "product_id": "eat-emoji-magnet",
@@ -6104,10 +6104,10 @@ window.STINKOS_CATALOG = {
       ],
       "finish_options": [],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 2,
+      "price_min": 2,
+      "price_max": 4,
+      "has_price": true
     },
     {
       "product_id": "go-fuck-yourself-retro-magnet",
@@ -6190,10 +6190,10 @@ window.STINKOS_CATALOG = {
       ],
       "finish_options": [],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 2,
+      "price_min": 2,
+      "price_max": 4,
+      "has_price": true
     },
     {
       "product_id": "eggplant-emoji-magnet",
@@ -6276,10 +6276,10 @@ window.STINKOS_CATALOG = {
       ],
       "finish_options": [],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 2,
+      "price_min": 2,
+      "price_max": 4,
+      "has_price": true
     },
     {
       "product_id": "fuck-you-so-much-heart-magnet",
@@ -6372,10 +6372,10 @@ window.STINKOS_CATALOG = {
       ],
       "finish_options": [],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 2,
+      "price_min": 2,
+      "price_max": 4,
+      "has_price": true
     },
     {
       "product_id": "emoji-peach-magnet",
@@ -6448,10 +6448,10 @@ window.STINKOS_CATALOG = {
       ],
       "finish_options": [],
       "vinyl_options": [],
-      "starting_price": null,
-      "price_min": null,
-      "price_max": null,
-      "has_price": false
+      "starting_price": 2,
+      "price_min": 2,
+      "price_max": 4,
+      "has_price": true
     }
   ],
   "categories": [
@@ -7145,169 +7145,169 @@ window.STINKOS_CATALOG = {
       "product_type": "decal",
       "size_id": "small",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 3
     },
     {
       "product_type": "decal",
       "size_id": "medium",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 5
     },
     {
       "product_type": "decal",
       "size_id": "large",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 7
     },
     {
       "product_type": "decal",
       "size_id": "xl",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 9
     },
     {
       "product_type": "decal",
       "size_id": "small",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 3.5
     },
     {
       "product_type": "decal",
       "size_id": "medium",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 6
     },
     {
       "product_type": "decal",
       "size_id": "large",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 8.5
     },
     {
       "product_type": "decal",
       "size_id": "xl",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 11
     },
     {
       "product_type": "decal",
       "size_id": "small",
       "pricing_tier": "Layered",
-      "price": null
+      "price": 4
     },
     {
       "product_type": "decal",
       "size_id": "medium",
       "pricing_tier": "Layered",
-      "price": null
+      "price": 6
     },
     {
       "product_type": "decal",
       "size_id": "large",
       "pricing_tier": "Layered",
-      "price": null
+      "price": 8
     },
     {
       "product_type": "decal",
       "size_id": "xl",
       "pricing_tier": "Layered",
-      "price": null
+      "price": 10
     },
     {
       "product_type": "sticker",
       "size_id": "small",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 3
     },
     {
       "product_type": "sticker",
       "size_id": "medium",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 5
     },
     {
       "product_type": "sticker",
       "size_id": "large",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 7
     },
     {
       "product_type": "sticker",
       "size_id": "small",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 3.5
     },
     {
       "product_type": "sticker",
       "size_id": "medium",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 6
     },
     {
       "product_type": "sticker",
       "size_id": "large",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 8.5
     },
     {
       "product_type": "sticker sheet",
       "size_id": "one-size",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 7
     },
     {
       "product_type": "sticker sheet",
       "size_id": "one-size",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 7.5
     },
     {
       "product_type": "sticker multi-pack",
       "size_id": "one-size",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 3.5
     },
     {
       "product_type": "sticker multi-pack",
       "size_id": "one-size",
       "pricing_tier": "Premium",
-      "price": null
+      "price": 4
     },
     {
       "product_type": "magnet",
       "size_id": "small-round",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 2
     },
     {
       "product_type": "magnet",
       "size_id": "large-square",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 3
     },
     {
       "product_type": "magnet",
       "size_id": "heart",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 4
     },
     {
       "product_type": "pin",
       "size_id": "small-round",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 2
     },
     {
       "product_type": "pin",
       "size_id": "large-square",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 3
     },
     {
       "product_type": "pin",
       "size_id": "heart",
       "pricing_tier": "Standard",
-      "price": null
+      "price": 4
     }
   ],
   "new_arrivals": [],
