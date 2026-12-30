@@ -1,0 +1,16 @@
+{
+  "name": "stinkos-checkout-test",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "ORDERS",
+      "database_name": "stinkos-checkout-test",
+      "database_id": "c1a280d5-4fc2-4aa8-b249-28a2a690c113",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
