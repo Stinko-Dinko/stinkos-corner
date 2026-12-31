@@ -86,3 +86,15 @@ test('live order status is available from the live status route only',async()=>{
  const forbidden=await t.handler(new Request('https://worker.test/live/status?order='+id,{headers:{Origin:'https://untrusted.example'}}),t.env);
  assert.equal(forbidden.status,403);
 });
+
+test('existing live key binding spelling works and test keys are still rejected',async()=>{
+ const t=setup(true);
+ delete t.env.STRIPE_LIVE_SECRET_KEY;
+ t.env.STRIPE_LIVE_SEVRET_KEY='rk_live_fake';
+ const health=()=>t.handler(new Request('https://worker.test/live/health'),t.env);
+ assert.equal((await (await health()).json()).restricted_key_configured,true);
+ t.env.STRIPE_LIVE_SEVRET_KEY='rk_test_fake';
+ assert.equal((await (await health()).json()).restricted_key_configured,false);
+ assert.equal((await t.checkout()).status,503);
+ assert.equal(t.creates,0);
+});
