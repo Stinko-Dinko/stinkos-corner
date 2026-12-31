@@ -7,16 +7,17 @@ const variants=JSON.parse(fs.readFileSync(new URL('../src/catalog.generated.json
 const origin='https://stinko-dinko.github.io';
 const item={product_id:variants[0].product_id,size_id:variants[0].size_id,option_id:variants[0].option_id,quantity:1};
 const uuid=()=>crypto.randomUUID();
-function setup(){
+function setup(liveMode=false){
  const db=new DatabaseSync(':memory:');
  db.exec(fs.readFileSync(new URL('../migrations/0001_orders.sql',import.meta.url),'utf8'));
+ if(liveMode)db.exec(fs.readFileSync(new URL('../migrations/0002_live_orders.sql',import.meta.url),'utf8'));
  const ORDERS={prepare(sql){const stmt=db.prepare(sql);return {bind(...args){return {run:async()=>stmt.run(...args),first:async()=>stmt.get(...args)}}}},batch:async stmts=>{db.exec('BEGIN');try{for(const s of stmts)await s.run();db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}};
  const sessions=new Map();let creates=0,event;
- const stripe={checkout:{sessions:{create:async(p,opts)=>{creates++;const q=quoteVariants(variants,[item]);const s={id:'cs_test_'+creates,livemode:false,url:'https://checkout.stripe.com/c/pay/cs_test_'+creates,currency:'usd',amount_subtotal:q.subtotal,total_details:{amount_shipping:q.shipping,amount_tax:0},amount_total:q.subtotal+q.shipping,payment_status:'unpaid',status:'open',metadata:p.metadata};sessions.set(s.id,s);return s},retrieve:async id=>sessions.get(id)}},webhooks:{constructEventAsync:async(raw,sig)=>{if(sig!=='valid')throw Error('bad signature');return event}}};
- const handler=createHandler({variants,makeStripe:()=>stripe});
- const env={STRIPE_SECRET_KEY:'rk_test_fake',STRIPE_WEBHOOK_SECRET:'whsec_fake',ORDERS};
- const checkout=(id=uuid(),items=[item],o=origin)=>handler(new Request('https://worker.test/checkout',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({request_id:id,items})}),env);
- const webhook=(e,sig='valid')=>{event=e;return handler(new Request('https://worker.test/webhook',{method:'POST',headers:{'Stripe-Signature':sig},body:'event'}),env)};
+ const stripe={checkout:{sessions:{create:async(p,opts)=>{creates++;const q=quoteVariants(variants,[item]);const s={id:(liveMode?'cs_live_':'cs_test_')+creates,livemode:liveMode,url:'https://checkout.stripe.com/c/pay/'+(liveMode?'cs_live_':'cs_test_')+creates,currency:'usd',amount_subtotal:q.subtotal,total_details:{amount_shipping:q.shipping,amount_tax:0},amount_total:q.subtotal+q.shipping,payment_status:'unpaid',status:'open',metadata:p.metadata};sessions.set(s.id,s);return s},retrieve:async id=>sessions.get(id)}},webhooks:{constructEventAsync:async(raw,sig)=>{if(sig!=='valid')throw Error('bad signature');return event}}};
+ const handler=createHandler({variants,makeStripe:()=>stripe,liveMode});
+ const env={STRIPE_SECRET_KEY:'rk_test_fake',STRIPE_WEBHOOK_SECRET:'whsec_fake',ORDERS,...(liveMode?{STRIPE_LIVE_SECRET_KEY:'rk_live_fake',STRIPE_LIVE_WEBHOOK_SECRET:'whsec_live_fake',STRIPE_LIVE_ENABLED:'true',STRIPE_LIVE_TAX_MODE:'no_tax_confirmed'}:{})};
+ const checkout=(id=uuid(),items=[item],o=origin)=>handler(new Request('https://worker.test'+(liveMode?'/live':'')+'/checkout',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({request_id:id,items})}),env);
+ const webhook=(e,sig='valid')=>{event=e;return handler(new Request('https://worker.test'+(liveMode?'/live':'')+'/webhook',{method:'POST',headers:{'Stripe-Signature':sig},body:'event'}),env)};
  return {db,env,handler,checkout,webhook,sessions,get creates(){return creates}};
 }
 test('all compiled variants retain price and shipping',()=>{
@@ -48,4 +49,21 @@ test('webhook verifies signature, validates amounts, idempotently records paid o
 test('live secret rejected and missing webhook secret prevents checkout',async()=>{
  const t=setup();t.env.STRIPE_SECRET_KEY='rk_live_fake';assert.equal((await t.checkout()).status,503);
  t.env.STRIPE_SECRET_KEY='rk_test_fake';delete t.env.STRIPE_WEBHOOK_SECRET;assert.equal((await t.checkout()).status,503);
+});
+
+test('live checkout fail-closed, separate records, verified live events only',async()=>{
+ const t=setup(true),id=uuid();const ready=()=>t.handler(new Request('https://worker.test/live/ready',{headers:{Origin:origin}}),t.env);
+ assert.equal((await (await ready()).json()).ready,true);
+ t.env.STRIPE_LIVE_ENABLED='false';assert.equal((await (await ready()).json()).ready,false);assert.equal((await t.checkout(id)).status,503);
+ t.env.STRIPE_LIVE_ENABLED='true';t.env.STRIPE_LIVE_SECRET_KEY='rk_test_fake';assert.equal((await t.checkout(id)).status,503);
+ t.env.STRIPE_LIVE_SECRET_KEY='rk_live_fake';delete t.env.STRIPE_LIVE_TAX_MODE;assert.equal((await t.checkout(id)).status,503);
+ t.env.STRIPE_LIVE_TAX_MODE='no_tax_confirmed';assert.equal((await t.checkout(id,[item],'https://stinkos-checkout-test.stinkoscorner.workers.dev')).status,403);
+ assert.equal((await t.checkout(id)).status,200);assert.equal((await t.checkout(id)).status,200);assert.equal(t.creates,1);
+ assert.equal(t.db.prepare('SELECT COUNT(*) AS n FROM orders').get().n,0);
+ const s=[...t.sessions.values()][0];s.payment_status='paid';s.status='complete';
+ const e={id:'evt_live_one',livemode:true,type:'checkout.session.completed',data:{object:{id:s.id,metadata:s.metadata}}};
+ assert.equal((await t.webhook({...e,livemode:false})).status,400);assert.equal((await t.webhook(e,'bad')).status,400);
+ assert.equal((await t.webhook(e)).status,200);assert.equal(t.db.prepare('SELECT status FROM live_orders WHERE id=?').get(id).status,'paid');
+ assert.equal(t.db.prepare('SELECT COUNT(*) AS n FROM live_processed_events').get().n,1);
+ assert.equal(t.db.prepare('SELECT COUNT(*) AS n FROM processed_events').get().n,0);
 });
