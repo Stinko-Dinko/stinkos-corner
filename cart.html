@@ -1747,9 +1747,12 @@ const catalog=window.STINKOS_CATALOG||{}, pricing=window.STINKO_PRICING;
 const key='stinkos_preview_cart';
 const testEndpoint='https://stinkos-checkout-test.stinkoscorner.workers.dev';
 const testParams=new URLSearchParams(location.search);
-const testMode=testParams.get('test-checkout')==='1';
-const testOrderKey='stinkos_checkout_test_order';
-let checkoutBusy=false;
+const returnedOrder=testParams.get('order');
+let matchingTestReturn=false;try{matchingTestReturn=!!returnedOrder&&JSON.parse(sessionStorage.getItem('stinkos_checkout_test_order')||'null')?.id===returnedOrder}catch{}
+const testMode=testParams.get('test-checkout')==='1'||(testParams.get('payment')!=='live'&&matchingTestReturn);
+const testOrderKey=testMode?'stinkos_checkout_test_order':'stinkos_checkout_live_order';
+const route=testMode?'':'/live';
+let checkoutBusy=false,liveReady=false;
 function testOrder(){try{return JSON.parse(sessionStorage.getItem(testOrderKey)||'null')}catch{return null}}
 function setTestOrder(order){try{sessionStorage.setItem(testOrderKey,JSON.stringify(order));return true}catch{return false}}
 const safe=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -1758,7 +1761,7 @@ const cleanQty=x=>Number.isInteger(Number(x))&&Number(x)>0?Math.min(99,Number(x)
 function read(){try{const raw=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(raw)?raw.filter(x=>x&&typeof x==='object'):[]}catch{return []}}
 function save(items){try{localStorage.setItem(key,JSON.stringify(items));return true}catch{alert.textContent='Your browser could not save the cart. Please enable local storage.';return false}}
 function product(item){return (catalog.products||[]).find(p=>p.product_id===item.product_id)}
-function isAvailable(p){return !!p&&p.active===true&&p.status==='Live'&&!/out of stock|sold out|preorder/i.test(String(p.inventory_status||''))}
+function isAvailable(p){return !!p&&p.active===true&&['Live','Active'].includes(p.status)&&!/out of stock|sold out|preorder/i.test(String(p.inventory_status||''))}
 const variantKey=(p,size,option)=>[p.product_id,size,option].join('|');
 function options(p){return pricing.materialOptions(p).filter(o=>o.available)}
 function optionLabel(p,o){return p.product_type==='decal'?[o.color,o.finish].filter(Boolean).join(' / '):(o.name||o.label||o.finish_id)}
@@ -1776,7 +1779,7 @@ return '<article class="cart-line"><a href="'+link+'">'+(photo?'<img class="cart
 }).join('');
 const qualifies=valid&&subtotal>3500;
 const shippingCents=qualifies?0:450;
-el.innerHTML='<div class="cart-layout"><div class="cart-lines">'+cards+'<a class="cart-continue" href="shop-all.html">Continue shopping</a></div><aside class="cart-summary" aria-label="Order summary"><h2>Order summary</h2><div class="cart-summary-row"><span>Subtotal</span><strong>'+money(subtotal)+'</strong></div><div class="cart-summary-row"><span>Shipping &amp; handling</span><strong>'+(valid?(qualifies?'Free':money(shippingCents)):'Pending')+'</strong></div><div class="cart-summary-row cart-summary-total"><span>Estimated total</span><strong>'+(valid?money(subtotal+shippingCents):'Pending')+'</strong></div><p class="cart-note">Domestic orders only. Applicable taxes are calculated before payment.</p><button class="cart-checkout" type="button" '+(testMode&&valid&&!checkoutBusy?'':'disabled')+'>'+(testMode?'Test Checkout (no real payment)':'Checkout')+'</button><p class="cart-note">'+(valid?(testMode?'STRIPE SANDBOX: use test card only. No real money is charged.':'Secure checkout is being connected.'):'Remove unavailable items or select valid options before checkout.')+'</p></aside></div>';
+el.innerHTML='<div class="cart-layout"><div class="cart-lines">'+cards+'<a class="cart-continue" href="shop-all.html">Continue shopping</a></div><aside class="cart-summary" aria-label="Order summary"><h2>Order summary</h2><div class="cart-summary-row"><span>Subtotal</span><strong>'+money(subtotal)+'</strong></div><div class="cart-summary-row"><span>Shipping &amp; handling</span><strong>'+(valid?(qualifies?'Free':money(shippingCents)):'Pending')+'</strong></div><div class="cart-summary-row cart-summary-total"><span>Estimated total</span><strong>'+(valid?money(subtotal+shippingCents):'Pending')+'</strong></div><p class="cart-note">Domestic orders only. Applicable taxes are calculated before payment.</p><button class="cart-checkout" type="button" '+((testMode||liveReady)&&valid&&!checkoutBusy?'':'disabled')+'>'+(testMode?'Test Checkout (no real payment)':'Checkout')+'</button><p class="cart-note">'+(valid?(testMode?'STRIPE SANDBOX: use test card only. No real money is charged.':(liveReady?'Pay securely with Stripe.':'Secure checkout is being connected.')):'Remove unavailable items or select valid options before checkout.')+'</p></aside></div>';
 }
 function changeItem(i,kind,value){const items=read(),old=items[i];if(!old)return;const p=product(old);if(!isAvailable(p))return;alert.textContent='';
 if(kind==='qty'){old.quantity=cleanQty(value);if(save(items))render();return}
@@ -1792,14 +1795,14 @@ el.addEventListener('change',e=>{const t=e.target.closest('[data-kind]');if(t)ch
 window.addEventListener('storage',e=>{if(e.key===key)render()});
 el.addEventListener('click',async e=>{
  const btn=e.target.closest('.cart-checkout');
- if(!btn||!testMode||checkoutBusy||btn.disabled)return;
+ if(!btn||(!testMode&&!liveReady)||checkoutBusy||btn.disabled)return;
  const items=read().map(i=>({product_id:i.product_id,size_id:i.size_id,option_id:i.option_id??null,quantity:cleanQty(i.quantity)}));
  const signature=JSON.stringify(items);let order=testOrder();
  if(!order||order.signature!==signature)order={id:crypto.randomUUID(),signature};
- if(!setTestOrder(order)){alert.textContent='Unable to save test order. Allow session storage and retry.';return}
- checkoutBusy=true;btn.disabled=true;alert.textContent='Opening secure Stripe test checkout…';
+ if(!setTestOrder(order)){alert.textContent='Unable to save checkout order. Allow session storage and retry.';return}
+ checkoutBusy=true;btn.disabled=true;alert.textContent=testMode?'Opening secure Stripe test checkout…':'Opening secure Stripe checkout…';
  try{
-  const res=await fetch(testEndpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:order.id,items})});
+  const res=await fetch(testEndpoint+route+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:order.id,items})});
   const result=await res.json();
   if(!res.ok){if(res.status===409)sessionStorage.removeItem(testOrderKey);throw Error(result.error||'Unable to open checkout.')}
   const url=new URL(result.url);if(url.protocol!=='https:'||url.hostname!=='checkout.stripe.com'||result.order!==order.id)throw Error('Unexpected checkout response.');
@@ -1809,18 +1812,22 @@ el.addEventListener('click',async e=>{
 async function checkTestReturn(){
  const order=testOrder(), id=testParams.get('order'), state=testParams.get('checkout');
  if(!order||id!==order.id||!['returned','cancelled'].includes(state))return;
- if(state==='cancelled'){alert.textContent='Test checkout was cancelled. Your cart is unchanged.';return}
- alert.textContent='Checking your test payment…';
+ if(state==='cancelled'){alert.textContent=(testMode?'Test checkout':'Checkout')+' was cancelled. Your cart is unchanged.';return}
+ checkoutBusy=true;render();alert.textContent=testMode?'Checking your test payment…':'Checking your payment…';
  for(let attempt=0;attempt<8;attempt++){
-  try{const res=await fetch(testEndpoint+'/status?order='+encodeURIComponent(id));const result=await res.json();
-   if(res.ok&&result.status==='paid'){alert.textContent='TEST PAYMENT CONFIRMED. No real money was charged. Your cart has been preserved.';sessionStorage.removeItem(testOrderKey);return}
-   if(res.ok&&['expired','failed'].includes(result.status)){alert.textContent='Test payment did not complete. Your cart is unchanged.';return}
+  try{const res=await fetch(testEndpoint+route+'/status?order='+encodeURIComponent(id));const result=await res.json();
+   if(res.ok&&result.status==='paid'){
+    if(testMode){checkoutBusy=false;render();}
+    if(testMode){alert.textContent='TEST PAYMENT CONFIRMED. No real money was charged. Your cart has been preserved.';}
+    else {const submitted=JSON.parse(order.signature),paid=new Map();for(const i of submitted){const k=JSON.stringify([i.product_id,i.size_id,i.option_id??null]);paid.set(k,(paid.get(k)||0)+i.quantity)}const remaining=[];for(const i of read()){const k=JSON.stringify([i.product_id,i.size_id,i.option_id??null]),used=Math.min(cleanQty(i.quantity),paid.get(k)||0);paid.set(k,(paid.get(k)||0)-used);if(cleanQty(i.quantity)>used)remaining.push({...i,quantity:cleanQty(i.quantity)-used})}if(save(remaining)){checkoutBusy=false;render();alert.textContent='Payment confirmed. Thank you for your order!'}else{alert.textContent='Payment confirmed. Your browser could not update your cart.';return}}
+    sessionStorage.removeItem(testOrderKey);return}
+   if(res.ok&&['expired','failed'].includes(result.status)){sessionStorage.removeItem(testOrderKey);checkoutBusy=false;render();alert.textContent=(testMode?'Test payment':'Payment')+' did not complete. Your cart is unchanged.';return}
   }catch{}
   await new Promise(resolve=>setTimeout(resolve,1500));
  }
- alert.textContent='Test payment confirmation is pending. Refresh to check again. Your cart is unchanged.';
+ alert.textContent=(testMode?'Test payment':'Payment')+' confirmation is pending. Refresh to check again. Your cart is unchanged.';
 }
-if(!pricing){el.textContent='This cart could not load. Refresh the page and try again.';return}render();checkTestReturn();
+if(!pricing){el.textContent='This cart could not load. Refresh the page and try again.';return}render();checkTestReturn();if(!testMode){fetch(testEndpoint+'/live/ready',{cache:'no-store'}).then(async r=>{if(r.ok&&((await r.json()).ready===true)){liveReady=true;render()}}).catch(()=>{})}
 })();
 </script><script src="data/navigation.js"></script>
 </body></html>
