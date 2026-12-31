@@ -108,11 +108,11 @@
 
         .logo img {
             /* Shrunk down to exactly 100px */
-            height: 76px; 
+            height: 100px; 
             object-fit: contain;
             display: block; 
-            /* Fits inside the existing 80px navigation bar */
-            margin: 0; 
+            /* Allows it to bridge the 80px header cleanly */
+            margin: -10px 0; 
             position: relative;
             z-index: 110;
         }
@@ -1330,6 +1330,48 @@
 @media(max-width:480px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 10px}.shop-card-action{font-size:.7rem;padding:7px 8px}.shop-card .product-name{font-size:.85rem}.shop-filter-toggle{padding:10px 25px 10px 9px;font-size:.8rem}}
 @media(hover:none){.shop-card-action{opacity:1;pointer-events:auto;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){.shop-grid .scroll-reveal{opacity:1;transform:none;transition:none}}
+
+/* Interactive cart */
+.cart-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:36px;align-items:start}
+.cart-lines{min-width:0;display:grid;gap:0}
+.cart-line{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:20px;border-bottom:2px solid #111;padding:22px 0;align-items:start}
+.cart-line:first-child{border-top:2px solid #111}
+.cart-photo{width:112px;height:112px;display:block;object-fit:contain;background:#f6f6f6;border:1px solid #ddd}
+.cart-line h2{font:900 1.2rem Nunito,sans-serif;text-transform:uppercase;line-height:1.2;margin:0 0 8px}
+.cart-line h2 a{color:inherit;text-decoration:none}
+.cart-line h2 a:hover{color:var(--dot-red)}
+.cart-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;margin-top:12px}
+.cart-edit label,.cart-quantity label{font:900 .75rem Nunito,sans-serif;text-transform:uppercase;display:grid;gap:5px}
+.cart-edit select,.cart-quantity input{font:700 .9rem Nunito,sans-serif;border:2px solid #111;background:#fff;min-height:42px;min-width:0;width:100%;padding:6px;color:#111}
+.cart-quantity{display:grid;gap:5px;justify-items:start;margin-top:12px}
+.cart-quantity-controls{display:flex;align-items:center}
+.cart-quantity-controls button{height:40px;width:38px;border:2px solid #111;background:white;font:900 1.15rem Nunito;cursor:pointer}
+.cart-quantity-controls input{width:54px;height:40px;text-align:center;border-left:0;border-right:0;padding:0}
+.cart-quantity-controls input::-webkit-inner-spin-button{appearance:none}
+.cart-quantity-controls input{appearance:textfield}
+.cart-remove{margin-top:10px;border:0;background:none;text-decoration:underline;cursor:pointer;font:800 .85rem Nunito;color:#111}
+.cart-amount{font-weight:900;white-space:nowrap}
+.cart-unit{font-size:.9rem;color:#555}
+.cart-unavailable{color:#a52435;font-weight:800;font-size:.9rem}
+.cart-summary{border:3px solid #111;box-shadow:4px 4px 0 #111;padding:23px;background:#fff}
+.cart-summary h2{font:1.6rem Knewave,cursive;text-transform:uppercase;margin-bottom:20px}
+.cart-summary-row{display:flex;justify-content:space-between;gap:12px;font-size:1rem;margin:12px 0}
+.cart-summary-total{font-weight:900;border-top:2px solid #111;padding-top:15px}
+.cart-checkout{width:100%;background:var(--brand-green);border:3px solid #111;box-shadow:3px 3px 0 #111;font:1.15rem Knewave,cursive;text-transform:uppercase;padding:15px;margin-top:18px;cursor:pointer;color:#111}
+.cart-checkout:disabled{background:#ddd;box-shadow:none;cursor:not-allowed;color:#555}
+.cart-note{font-size:.85rem;color:#555;line-height:1.4;margin-top:13px}
+.cart-continue{display:inline-block;margin-top:24px;color:#111;font-weight:900}
+.cart-empty{padding:38px 0}
+.cart-empty h2{font:2rem Knewave,cursive;margin-bottom:10px}
+.cart-alert{color:#a52435;font-weight:800;margin:0 0 12px;min-height:1.2em}
+@media(max-width:850px){.cart-layout{grid-template-columns:1fr;gap:24px}.cart-summary{max-width:560px}.cart-line{grid-template-columns:90px minmax(0,1fr) auto;gap:12px}.cart-photo{width:90px;height:90px}}
+@media(max-width:480px){.cart-line{grid-template-columns:68px minmax(0,1fr);gap:10px}.cart-photo{width:68px;height:68px}.cart-amount{grid-column:2;grid-row:auto}.cart-edit{grid-template-columns:1fr}}
+
+
+/* Cart product title links: readable, plain black, no browser-default underline or visited purple. */
+#preview-cart-content .cart-line h2,#preview-cart-content .stinko-info-section h2{font-family:Arial,Helvetica,sans-serif!important;font-weight:600!important;font-size:1.15rem!important;line-height:1.45!important;text-transform:none!important;letter-spacing:.015em!important;color:#111!important;text-decoration:none!important}
+#preview-cart-content h2 a,#preview-cart-content h2 a:link,#preview-cart-content h2 a:visited,#preview-cart-content h2 a:hover,#preview-cart-content h2 a:active{color:#111!important;text-decoration:none!important;font-family:inherit!important}
+#preview-cart-content h2 a:focus-visible{outline:2px solid #111;outline-offset:4px}
 </style>
 <style>
 .stinko-info-shell{min-height:550px}.stinko-info-intro{max-width:850px;font-family:'Nunito',sans-serif;font-size:1.25rem;font-weight:800;margin:0 0 36px}.stinko-info-content{display:grid;gap:24px;max-width:960px;margin-bottom:65px}.stinko-info-section{border:4px solid #111;box-shadow:7px 7px 0 #111;padding:24px 28px;background:white}.stinko-info-section h2{font-family:'Knewave',cursive;font-size:clamp(1.25rem,2.4vw,2rem);margin:0 0 14px}.stinko-info-section p{font-family:'Nunito',sans-serif;line-height:1.55;margin:0;font-size:1.05rem}@media(max-width:700px){.stinko-info-section{padding:18px}}
@@ -1372,9 +1414,8 @@
 <div class="shop-breadcrumb"><a href="index.html">HOME</a> &gt; CART</div>
 <h1 class="shop-heading">Your Cart</h1>
 <p class="stinko-info-intro">Review your items before checkout.</p>
-<div class="stinko-info-content" id="preview-cart-content" aria-live="polite"></div>
-<p style="margin-top:22px;font-weight:800">Checkout is not connected yet. This is the local preview cart.</p>
-<p style="margin-top:16px"><a href="shop-all.html">Continue Shopping</a></p>
+<p class="cart-alert" id="cart-alert" role="status"></p>
+<div id="preview-cart-content"></div>
 </main><footer class="stinko-footer">
 <!-- FOOTER 1 -->
 <section aria-label="Footer navigation and email signup" class="stinko-footer-main">
@@ -1698,21 +1739,88 @@
     layer.remove();
   });
 })();
-</script><script src="data/catalog.js"></script><script>
+</script><script src="data/catalog.js"></script><script src="data/pricing.js"></script><script>
 (()=>{
- const el=document.getElementById('preview-cart-content');
- const read=()=>{try{return JSON.parse(localStorage.getItem('stinkos_preview_cart')||'[]')}catch{return []}};
- const safe=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
- const dollars=x=>(typeof x==='number'&&Number.isFinite(x))?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(x):'Price unavailable';
- function render(){const cart=read();let subtotal=0,hasUnpriced=false;
-   if(!cart.length){el.innerHTML='<p>Your cart is empty.</p>';return}
-   el.innerHTML=cart.map((item,i)=>{
-     if(typeof item.price==='number'&&Number.isFinite(item.price))subtotal+=item.price*Number(item.quantity||0);else hasUnpriced=true;
-     return '<section class="stinko-info-section" style="border-bottom:2px solid #111;padding:16px 0"><h2><a href="product.html?slug='+encodeURIComponent(item.slug||'')+'">'+safe(item.title)+'</a></h2><p>Size: '+safe(item.size_id||'Default')+' | Finish: '+safe(item.option_id||'Default')+'</p><p>'+dollars(item.price)+' × '+Number(item.quantity||0)+'</p><button type="button" data-remove="'+i+'" style="border:2px solid #111;background:#fff;padding:6px 12px;cursor:pointer">Remove</button></section>';
-   }).join('')+'<h2 style="margin-top:20px">Subtotal: '+(hasUnpriced?'Pending pricing':dollars(subtotal))+'</h2>';
-   el.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>{const items=read();items.splice(Number(btn.dataset.remove),1);localStorage.setItem('stinkos_preview_cart',JSON.stringify(items));render();document.querySelectorAll('.cart-btn').forEach(a=>a.textContent='CART ('+items.reduce((n,x)=>n+Number(x.quantity||0),0)+')')}));
+'use strict';
+const el=document.getElementById('preview-cart-content'), alert=document.getElementById('cart-alert');
+const catalog=window.STINKOS_CATALOG||{}, pricing=window.STINKO_PRICING;
+const key='stinkos_preview_cart';
+const testEndpoint='https://stinkos-checkout-test.stinkoscorner.workers.dev';
+const testParams=new URLSearchParams(location.search);
+const testMode=testParams.get('test-checkout')==='1';
+const testOrderKey='stinkos_checkout_test_order';
+let checkoutBusy=false;
+function testOrder(){try{return JSON.parse(sessionStorage.getItem(testOrderKey)||'null')}catch{return null}}
+function setTestOrder(order){try{sessionStorage.setItem(testOrderKey,JSON.stringify(order));return true}catch{return false}}
+const safe=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+const cleanQty=x=>Number.isInteger(Number(x))&&Number(x)>0?Math.min(99,Number(x)):1;
+function read(){try{const raw=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(raw)?raw.filter(x=>x&&typeof x==='object'):[]}catch{return []}}
+function save(items){try{localStorage.setItem(key,JSON.stringify(items));return true}catch{alert.textContent='Your browser could not save the cart. Please enable local storage.';return false}}
+function product(item){return (catalog.products||[]).find(p=>p.product_id===item.product_id)}
+function isAvailable(p){return !!p&&p.active===true&&['Live','Active'].includes(p.status)&&!/out of stock|sold out|preorder/i.test(String(p.inventory_status||''))}
+const variantKey=(p,size,option)=>[p.product_id,size,option].join('|');
+function options(p){return pricing.materialOptions(p).filter(o=>o.available)}
+function optionLabel(p,o){return p.product_type==='decal'?[o.color,o.finish].filter(Boolean).join(' / '):(o.name||o.label||o.finish_id)}
+function unit(p,size,opt){if(!isAvailable(p))return null;const n=pricing.priceFor(catalog,p,size,opt??null);return Number.isFinite(n)&&n>=0?Math.round(n*100):null}
+function pickPhoto(p,item){const list=p.media||[],s=pricing.sizeOptions(p).find(x=>x.size_id===item.size_id),o=options(p).find(x=>pricing.optionKey(p,x)===item.option_id);const match=list.find(x=>x.type==='image'&&x.path&&(!o||(!x.color||x.color===o.color)&&(!x.finish||x.finish===o.finish))&&(!s||!x.size||x.size===s.label));const path=match?.path||p.images?.find(x=>typeof x==='string'&&x.startsWith('images/'));return typeof path==='string'&&/^images\/[\w./ -]+$/i.test(path)?path:''}
+function selectHTML(list,val,label,kind,i){return '<label>'+safe(label)+'<select aria-label="'+safe(label)+'" data-kind="'+kind+'" data-i="'+i+'">'+(!list.some(x=>x.id===val)?'<option value="" selected disabled>Choose '+safe(label.toLowerCase())+'</option>':'')+list.map(x=>'<option value="'+safe(x.id)+'"'+(x.id===val?' selected':'')+'>'+safe(x.label)+'</option>').join('')+'</select></label>'}
+function refreshCount(items){document.querySelectorAll('.cart-btn').forEach(a=>a.textContent='CART ('+items.reduce((n,x)=>n+cleanQty(x.quantity),0)+')')}
+function render(){const items=read();refreshCount(items);if(!items.length){el.innerHTML='<div class="cart-empty"><h2>Your cart is empty.</h2><a class="cart-continue" href="shop-all.html">Continue shopping</a></div>';return}
+let subtotal=0,valid=true;
+const cards=items.map((item,i)=>{const p=product(item),qty=cleanQty(item.quantity);if(!isAvailable(p)){valid=false;return '<article class="cart-line"><div></div><div><h2>'+safe(p?.title||item.title||'Unavailable item')+'</h2><p class="cart-unavailable">This product is not currently available.</p><button class="cart-remove" data-remove="'+i+'">Remove</button></div></article>'}
+const price=unit(p,item.size_id,item.option_id);if(price===null)valid=false;else subtotal+=price*qty;
+const sizes=pricing.sizeOptions(p).filter(x=>x.available).map(x=>({id:x.size_id,label:x.label})), opts=options(p).map(x=>({id:pricing.optionKey(p,x),label:optionLabel(p,x)}));
+const photo=pickPhoto(p,item), title=safe(p.title), link='product.html?slug='+encodeURIComponent(p.slug||p.product_id);
+return '<article class="cart-line"><a href="'+link+'">'+(photo?'<img class="cart-photo" src="'+safe(photo)+'" alt="'+title+'">':'<div class="cart-photo" aria-label="Photo unavailable"></div>')+'</a><div><h2>'+title+'</h2><p class="cart-unit">'+(price===null?'Choose available options':money(price)+' each')+'</p><div class="cart-edit">'+selectHTML(sizes,item.size_id,'Size','size',i)+(opts.length?selectHTML(opts,item.option_id,p.product_type==='decal'?'Color / finish':'Finish','option',i):'')+'</div><div class="cart-quantity"><label for="cart-qty-'+i+'">Quantity</label><div class="cart-quantity-controls"><button aria-label="Decrease quantity for '+title+'" data-qty="-1" data-i="'+i+'" '+(qty<=1?'disabled':'')+'>−</button><input id="cart-qty-'+i+'" aria-label="Quantity for '+title+'" data-kind="qty" data-i="'+i+'" type="number" min="1" max="99" value="'+qty+'"><button aria-label="Increase quantity for '+title+'" data-qty="1" data-i="'+i+'" '+(qty>=99?'disabled':'')+'>+</button></div></div><button class="cart-remove" data-remove="'+i+'">Remove</button></div><div class="cart-amount">'+(price===null?'Unavailable':money(price*qty))+'</div></article>';
+}).join('');
+const qualifies=valid&&subtotal>3500;
+const shippingCents=qualifies?0:450;
+el.innerHTML='<div class="cart-layout"><div class="cart-lines">'+cards+'<a class="cart-continue" href="shop-all.html">Continue shopping</a></div><aside class="cart-summary" aria-label="Order summary"><h2>Order summary</h2><div class="cart-summary-row"><span>Subtotal</span><strong>'+money(subtotal)+'</strong></div><div class="cart-summary-row"><span>Shipping &amp; handling</span><strong>'+(valid?(qualifies?'Free':money(shippingCents)):'Pending')+'</strong></div><div class="cart-summary-row cart-summary-total"><span>Estimated total</span><strong>'+(valid?money(subtotal+shippingCents):'Pending')+'</strong></div><p class="cart-note">Domestic orders only. Applicable taxes are calculated before payment.</p><button class="cart-checkout" type="button" '+(testMode&&valid&&!checkoutBusy?'':'disabled')+'>'+(testMode?'Test Checkout (no real payment)':'Checkout')+'</button><p class="cart-note">'+(valid?(testMode?'STRIPE SANDBOX: use test card only. No real money is charged.':'Secure checkout is being connected.'):'Remove unavailable items or select valid options before checkout.')+'</p></aside></div>';
+}
+function changeItem(i,kind,value){const items=read(),old=items[i];if(!old)return;const p=product(old);if(!isAvailable(p))return;alert.textContent='';
+if(kind==='qty'){old.quantity=cleanQty(value);if(save(items))render();return}
+let size=kind==='size'?value:old.size_id,opt=kind==='option'?value:old.option_id;const price=unit(p,size,opt);
+if(price===null){alert.textContent='That combination is not available. Choose another size or finish.';render();return}
+const next={variant_key:variantKey(p,size,opt),product_id:p.product_id,slug:p.slug,title:p.title,size_id:size,option_id:opt??null,price:price/100,quantity:cleanQty(old.quantity),preorder:false};
+const dupe=items.findIndex((x,j)=>j!==i&&x.product_id===next.product_id&&x.size_id===next.size_id&&(x.option_id??null)===next.option_id);
+if(dupe!==-1){let total=cleanQty(items[dupe].quantity)+next.quantity;if(total>99){alert.textContent='A cart line may contain at most 99 items.';render();return}items[dupe]={...next,quantity:total};items.splice(i,1)}else items[i]=next;
+if(save(items))render();
+}
+el.addEventListener('click',e=>{const remove=e.target.closest('[data-remove]'),qty=e.target.closest('[data-qty]');if(remove){const items=read();items.splice(Number(remove.dataset.remove),1);alert.textContent='';if(save(items))render()}else if(qty){const i=Number(qty.dataset.i),old=read()[i];if(old)changeItem(i,'qty',cleanQty(old.quantity)+Number(qty.dataset.qty))}});
+el.addEventListener('change',e=>{const t=e.target.closest('[data-kind]');if(t)changeItem(Number(t.dataset.i),t.dataset.kind,t.value)});
+window.addEventListener('storage',e=>{if(e.key===key)render()});
+el.addEventListener('click',async e=>{
+ const btn=e.target.closest('.cart-checkout');
+ if(!btn||!testMode||checkoutBusy||btn.disabled)return;
+ const items=read().map(i=>({product_id:i.product_id,size_id:i.size_id,option_id:i.option_id??null,quantity:cleanQty(i.quantity)}));
+ const signature=JSON.stringify(items);let order=testOrder();
+ if(!order||order.signature!==signature)order={id:crypto.randomUUID(),signature};
+ if(!setTestOrder(order)){alert.textContent='Unable to save test order. Allow session storage and retry.';return}
+ checkoutBusy=true;btn.disabled=true;alert.textContent='Opening secure Stripe test checkout…';
+ try{
+  const res=await fetch(testEndpoint+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:order.id,items})});
+  const result=await res.json();
+  if(!res.ok){if(res.status===409)sessionStorage.removeItem(testOrderKey);throw Error(result.error||'Unable to open checkout.')}
+  const url=new URL(result.url);if(url.protocol!=='https:'||url.hostname!=='checkout.stripe.com'||result.order!==order.id)throw Error('Unexpected checkout response.');
+  location.assign(url.href);
+ }catch(error){alert.textContent=error.message||'Checkout temporarily unavailable.';checkoutBusy=false;render()}
+});
+async function checkTestReturn(){
+ const order=testOrder(), id=testParams.get('order'), state=testParams.get('checkout');
+ if(!order||id!==order.id||!['returned','cancelled'].includes(state))return;
+ if(state==='cancelled'){alert.textContent='Test checkout was cancelled. Your cart is unchanged.';return}
+ alert.textContent='Checking your test payment…';
+ for(let attempt=0;attempt<8;attempt++){
+  try{const res=await fetch(testEndpoint+'/status?order='+encodeURIComponent(id));const result=await res.json();
+   if(res.ok&&result.status==='paid'){alert.textContent='TEST PAYMENT CONFIRMED. No real money was charged. Your cart has been preserved.';sessionStorage.removeItem(testOrderKey);return}
+   if(res.ok&&['expired','failed'].includes(result.status)){alert.textContent='Test payment did not complete. Your cart is unchanged.';return}
+  }catch{}
+  await new Promise(resolve=>setTimeout(resolve,1500));
  }
- render();
+ alert.textContent='Test payment confirmation is pending. Refresh to check again. Your cart is unchanged.';
+}
+if(!pricing){el.textContent='This cart could not load. Refresh the page and try again.';return}render();checkTestReturn();
 })();
 </script><script src="data/navigation.js"></script>
 </body></html>
