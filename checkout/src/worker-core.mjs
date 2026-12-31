@@ -2,7 +2,8 @@ const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}
 const allowed = new Map([
  ['https://stinko-dinko.github.io','https://stinko-dinko.github.io/stinkos-corner/'],
  ['https://stinkoscorner.com','https://stinkoscorner.com/'],
- ['https://www.stinkoscorner.com','https://www.stinkoscorner.com/']
+ ['https://www.stinkoscorner.com','https://www.stinkoscorner.com/'],
+ ['https://stinkos-checkout-test.stinkoscorner.workers.dev','https://stinkos-checkout-test.stinkoscorner.workers.dev/']
 ]);
 const key = i => JSON.stringify([i.product_id,i.size_id,i.option_id??null]);
 class HttpError extends Error {constructor(status,message){super(message);this.status=status}}
@@ -27,8 +28,8 @@ export function quoteVariants(variants,cart){
 }
 export function createHandler({variants,makeStripe,cryptoProvider}){
  return async (req,env)=>{
-  const origin=req.headers.get('Origin')||'';
   const url=new URL(req.url);
+  const origin=req.headers.get('Origin')||((url.origin==='https://stinkos-checkout-test.stinkoscorner.workers.dev'&&url.pathname==='/status'&&req.method==='GET'&&req.headers.get('Sec-Fetch-Site')==='same-origin')?url.origin:'');
   try {
    if(req.method==='OPTIONS'){
     if(!allowed.has(origin))err(403,'Origin not allowed.');

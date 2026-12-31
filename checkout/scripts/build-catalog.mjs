@@ -23,3 +23,8 @@ for (const product of catalog.products) {
 }
 fs.writeFileSync('src/catalog.generated.json',JSON.stringify(variants));
 console.log('Trusted available variants:',variants.length);
+
+// Build the separate sandbox cart from the reviewed storefront snapshot, never from secrets.
+const previewAssets = {'/cart.html':fs.readFileSync('test-preview.html','utf8')};
+for(const name of ['catalog.js','pricing.js','navigation.js'])previewAssets['/data/'+name]=fs.readFileSync(path.join(source,name),'utf8');
+fs.writeFileSync('src/preview.generated.mjs','export default '+JSON.stringify(previewAssets)+';');
