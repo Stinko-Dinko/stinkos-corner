@@ -42,6 +42,11 @@ export function createHandler({variants,makeStripe,cryptoProvider,liveMode=false
     if(!originAllowed(origin))err(403,'Origin not allowed.');
     return new Response(null,{status:204,headers:headers(origin)});
    }
+   if(liveMode&&url.pathname===prefix+'/health'&&req.method==='GET'){
+    let databaseReady=false;
+    try{await env.ORDERS.prepare(`SELECT 1 FROM ${table} LIMIT 1`).first();await env.ORDERS.prepare(`SELECT 1 FROM ${events} LIMIT 1`).first();databaseReady=true;}catch{}
+    return response(200,{restricted_key_configured:keyOk,webhook_configured:/^whsec_/.test(webhook||''),automatic_tax_configured:taxMode==='automatic',checkout_enabled:liveEnabled,database_ready:databaseReady},origin);
+   }
    if(liveMode&&url.pathname===prefix+'/ready'&&req.method==='GET'){if(!originAllowed(origin))err(403,'Origin not allowed.');if(ready){await env.ORDERS.prepare(`SELECT 1 FROM ${table} LIMIT 1`).first();await env.ORDERS.prepare(`SELECT 1 FROM ${events} LIMIT 1`).first();}return response(200,{ready},origin);}
    if(!keyOk)err(503,liveMode?'Secure checkout is not available yet.':'Checkout testing is not configured.');
    const stripe=makeStripe(secret);
@@ -69,7 +74,7 @@ export function createHandler({variants,makeStripe,cryptoProvider,liveMode=false
     return response(200,{received:true},origin);
    }
    if(!originAllowed(origin))err(403,'Origin not allowed.');
-   if(url.pathname==='/status'&&req.method==='GET'){
+   if(url.pathname===prefix+'/status'&&req.method==='GET'){
     const id=url.searchParams.get('order');
     if(!UUID.test(id||''))err(400,'Invalid order.');
     const order=await env.ORDERS.prepare(`SELECT status FROM ${table} WHERE id=?`).bind(id).first();
