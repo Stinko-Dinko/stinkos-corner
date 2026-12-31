@@ -32,7 +32,8 @@ export function createHandler({variants,makeStripe,cryptoProvider,liveMode=false
  return async (req,env)=>{
   const url=new URL(req.url);
   const origin=req.headers.get('Origin')||((url.origin==='https://stinkos-checkout-test.stinkoscorner.workers.dev'&&url.pathname===prefix+'/status'&&req.method==='GET'&&req.headers.get('Sec-Fetch-Site')==='same-origin')?url.origin:'');
-  const secret=liveMode?env.STRIPE_LIVE_SECRET_KEY:env.STRIPE_SECRET_KEY, webhook=liveMode?env.STRIPE_LIVE_WEBHOOK_SECRET:env.STRIPE_WEBHOOK_SECRET;
+  // Retain compatibility with the original Cloudflare live-secret binding name.
+  const secret=liveMode?(env.STRIPE_LIVE_SECRET_KEY??env.STRIPE_LIVE_SEVRET_KEY):env.STRIPE_SECRET_KEY, webhook=liveMode?env.STRIPE_LIVE_WEBHOOK_SECRET:env.STRIPE_WEBHOOK_SECRET;
   const keyOk=liveMode?/^rk_live_/.test(secret||''):/^(rk|sk)_test_/.test(secret||'');
   const taxMode=env.STRIPE_LIVE_TAX_MODE;
   const liveEnabled=env.STRIPE_LIVE_ENABLED==='true'&&['automatic','no_tax_confirmed'].includes(taxMode);
