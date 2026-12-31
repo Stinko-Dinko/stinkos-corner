@@ -1584,8 +1584,8 @@
             });
         });
 
-        // Initialize auto-rotation
-        startCarousel();
+        // This shared header script also runs on pages without a carousel.
+        if (slides.length > 1 && indicators.length === slides.length) startCarousel();
     </script><script>
 (() => {
   "use strict";
