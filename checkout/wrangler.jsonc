@@ -12,5 +12,9 @@
       "database_id": "c1a280d5-4fc2-4aa8-b249-28a2a690c113",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "keep_vars": true,
+  "vars": {
+    "STRIPE_LIVE_TAX_MODE": "automatic"
+  }
 }
