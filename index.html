@@ -1381,6 +1381,23 @@
         .new-arrivals-section .burst-outline {
             stroke: none;
         }
+            /* Compact, centered social row when only a few posts are available. */
+        .social-post-grid-compact {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            width: min(820px, 100%);
+            margin-inline: auto;
+        }
+        .social-profile-link {
+            display: table;
+            margin: 28px auto 0;
+            color: var(--ink-black);
+            font: 800 1rem 'Nunito', sans-serif;
+            text-underline-offset: 4px;
+        }
+        .social-profile-link:visited { color: var(--ink-black); }
+        @media (max-width: 600px) {
+            .social-post-grid-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
     </style>
 </head>
 <body>
@@ -1843,21 +1860,22 @@
 
       <div class="social-post-grid">
         <!-- Replace each # with the real social-post URL. -->
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 1"><img src="images/social/social1.jpg" alt="Stinko's Corner social post 1"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 2"><img src="images/social/social2.jpg" alt="Stinko's Corner social post 2"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 3"><img src="images/social/social3.jpg" alt="Stinko's Corner social post 3"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 4"><img src="images/social/social4.jpg" alt="Stinko's Corner social post 4"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 5"><img src="images/social/social5.jpg" alt="Stinko's Corner social post 5"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 6"><img src="images/social/social6.jpg" alt="Stinko's Corner social post 6"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 7"><img src="images/social/social7.jpg" alt="Stinko's Corner social post 7"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 8"><img src="images/social/social8.jpg" alt="Stinko's Corner social post 8"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 9"><img src="images/social/social9.jpg" alt="Stinko's Corner social post 9"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 10"><img src="images/social/social10.jpg" alt="Stinko's Corner social post 10"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 11"><img src="images/social/social11.jpg" alt="Stinko's Corner social post 11"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 12"><img src="images/social/social12.jpg" alt="Stinko's Corner social post 12"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 13"><img src="images/social/social13.jpg" alt="Stinko's Corner social post 13"></a>
-        <a class="social-post-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open social post 14"><img src="images/social/social14.jpg" alt="Stinko's Corner social post 14"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 1"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 1"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 2"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 2"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 3"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 3"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 4"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 4"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 5"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 5"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 6"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 6"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 7"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 7"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 8"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 8"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 9"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 9"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 10"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 10"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 11"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 11"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 12"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 12"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 13"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 13"></a>
+        <a class="social-post-link" href="#" style="display:none" target="_blank" rel="noopener noreferrer" aria-label="Open social post 14"><img loading="lazy" decoding="async" alt="Stinko's Corner social post 14"></a>
       </div>
+      <a class="social-profile-link" href="https://www.tiktok.com/@stinkoscorner" target="_blank" rel="noopener noreferrer">Follow @stinkoscorner on TikTok</a>
     </div>
   </section>
 
@@ -1918,7 +1936,7 @@
 <a href="accessibility.html">Accessibility</a>
 </div>
 <div class="stinko-footer-socials">
-<a href="#" rel="noopener" target="_blank">TikTok</a>
+<a href="https://www.tiktok.com/@stinkoscorner" rel="noopener noreferrer" target="_blank">TikTok</a>
 <a href="#" rel="noopener" target="_blank">Instagram</a>
 </div>
 </div>
@@ -1927,6 +1945,7 @@
 
     <!-- CATALOG DATA: generated from Stinkos_Product_Catalog.xlsx -->
     <script src="data/catalog.js"></script>
+    <script src="data/social-posts.js"></script>
     <script>
         // Spreadsheet-driven catalog binding.
         // The approved HTML below remains as a visual fallback if catalog.js is unavailable.
@@ -2144,8 +2163,9 @@
                 if (!section) return;
 
                 const slots = Array.from(section.querySelectorAll('.social-post-link'));
-                const posts = (catalog.social || [])
-                    .filter((post) => post.active)
+                const catalogPosts = (catalog.social || []).filter((post) => post.active && post.post_url && (post.image_path || post.image));
+                const posts = (catalogPosts.length ? catalogPosts : (window.STINKOS_SOCIAL_POSTS || []))
+                    .filter((post) => post.active && post.post_url && (post.image_path || post.image))
                     .sort((a, b) => (Number(a.position) || 9999) - (Number(b.position) || 9999));
 
                 if (!posts.length) {
@@ -2154,6 +2174,8 @@
                 }
 
                 section.style.display = '';
+                const grid = section.querySelector('.social-post-grid');
+                if (grid) grid.classList.toggle('social-post-grid-compact', posts.length <= 4);
                 slots.forEach((link, index) => {
                     const post = posts[index];
                     if (!post) {
@@ -2165,7 +2187,7 @@
                     link.href = post.post_url || '#';
                     link.dataset.platform = post.platform || '';
                     link.dataset.position = post.position || '';
-                    link.setAttribute('aria-label', `Open ${post.platform || 'social'} post ${post.position || index + 1}`);
+                    link.setAttribute('aria-label', `Watch ${post.alt_text || 'social post'} on ${post.platform || 'social media'}`);
 
                     const image = link.querySelector('img');
                     if (image) {
