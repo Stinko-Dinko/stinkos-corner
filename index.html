@@ -387,13 +387,12 @@
                     padding: 60px 40px;
                 }
 
-        800&display=swap');
 
           :root {
             --black: #111111;
             --white: #ffffff;
             --red: #ff2a55;
-            --green: #0df028;
+            --green: var(--brand-green);
           }
         /* Section Container */
           .new-arrivals-section {
@@ -513,7 +512,7 @@
             height: 100%;
           }
 
-          /* Full product image is preserved. Nothing is cropped. */
+          /* Product previews fill the burst; the original image remains on the detail page. */
           .product-shot {
             opacity: 0;
           }
@@ -1302,7 +1301,87 @@
     }
   
 
-</style>
+
+        /* Homepage polish: original banner artwork, quiet divider, clean burst cards. */
+        .hero {
+            height: auto;
+            aspect-ratio: 1672 / 941;
+            border-bottom: 2px solid var(--ink-black);
+        }
+        .carousel-indicators {
+            bottom: clamp(8px, 1.6vw, 20px);
+            gap: 9px;
+        }
+        .indicator {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--ink-black);
+            border-radius: 50%;
+            padding: 0;
+        }
+        .indicator.active { box-shadow: none; }
+        .motto-section {
+            padding: clamp(26px, 4vw, 52px) 5%;
+            border-bottom: 1px solid #dedede;
+            background: var(--pure-white);
+        }
+        .motto-container {
+            background: none;
+            border: 0;
+            box-shadow: none;
+            min-height: 0;
+            padding: 0;
+        }
+        .motto-content { gap: 10px; }
+        .motto-content h2 {
+            font-size: clamp(1.75rem, 3vw, 2.6rem);
+            line-height: 1.18;
+        }
+        .motto-content p {
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(1rem, 1.5vw, 1.18rem);
+            font-weight: 700;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .new-arrivals-shell {
+            padding: clamp(32px, 4vw, 56px) clamp(18px, 4vw, 60px);
+        }
+        .new-arrivals-section .section-title {
+            font-size: clamp(2.4rem, 4.5vw, 4rem);
+            margin: 0 0 14px;
+            line-height: 1.08;
+        }
+        .new-arrivals-section .header-container { margin-bottom: 34px; }
+        .new-arrivals-section .shop-link {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--ink-black);
+        }
+        .new-arrivals-section .product-card,
+        .new-arrivals-section .product-card:visited {
+            color: var(--ink-black);
+            text-decoration: none;
+        }
+        .new-arrivals-section .product-name {
+            font-family: 'Nunito', sans-serif;
+            letter-spacing: 0.01em;
+            line-height: 1.3;
+            color: var(--ink-black);
+            text-decoration: none;
+        }
+        .new-arrivals-section .burst-shadow-container {
+            filter: none;
+            transition: transform 0.2s ease;
+        }
+        .new-arrivals-section .product-card:hover .burst-shadow-container {
+            filter: none;
+            transform: translateY(-2px);
+        }
+        .new-arrivals-section .burst-outline {
+            stroke: none;
+        }
+    </style>
 </head>
 <body>
 
@@ -1347,12 +1426,11 @@
 
     <!-- 3. HERO CAROUSEL -->
     <section class="hero" id="hero">
-        <img src="images/hero/cute-sticker.png" alt="Floating cute sticker" class="floating-sticker">
         
         <div class="carousel-container">
-            <img src="images/cards/magical-as-fuck-sticker-sheet/magical-as-fuck-sticker-sheet-holographic-stars-01.webp" class="carousel-img active" alt="Carousel Image 1">
-            <img src="images/cards/love-tucson-decal/love-tucson-decal-pink-large-01.webp" class="carousel-img" alt="Carousel Image 2">
-            <img src="images/cards/fuck-off-decal/fuck-off-decal-red-large-01.webp" class="carousel-img" alt="Carousel Image 3">
+            <img src="images/hero/sticker-showcase.webp" class="carousel-img active" alt="Stinko's Corner sticker showcase">
+            <img src="images/hero/pet-decals.webp" class="carousel-img" alt="Pet decals">
+            <img src="images/hero/dirty-emojis.webp" class="carousel-img" alt="Dirty Emojis">
         </div>
 
         <div class="carousel-indicators">
@@ -1396,9 +1474,9 @@
                   </clipPath>
                 </defs>
                 <g clip-path="url(#burstClip1)">
-                  <image class="product-shot shot-1" href="images/new-arrivals/newarrival1-1.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-2" href="images/new-arrivals/newarrival1-2.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-3" href="images/new-arrivals/newarrival1-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
+                  <image class="product-shot shot-1" href="images/new-arrivals/newarrival1-1.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-2" href="images/new-arrivals/newarrival1-2.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-3" href="images/new-arrivals/newarrival1-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
                 </g>
                 <path class="burst-outline" d="M 1188 130 L 1100 183 L 1041 213 L 988 232 L 956 235 L 957 218 L 966 179 L 914 214 L 905 200 L 900 185 L 895 123 L 908 8 L 857 83 L 810 141 L 784 167 L 758 187 L 737 198 L 716 203 L 692 167 L 667 117 L 643 169 L 638 173 L 594 121 L 546 42 L 540 130 L 531 184 L 517 229 L 501 256 L 453 240 L 415 220 L 370 191 L 384 252 L 385 294 L 316 276 L 220 236 L 272 310 L 291 345 L 301 372 L 286 375 L 242 375 L 168 367 L 200 397 L 228 429 L 247 461 L 251 476 L 208 491 L 164 500 L 104 508 L 33 513 L 120 546 L 170 572 L 162 578 L 95 602 L 185 632 L 215 648 L 214 656 L 196 684 L 158 719 L 103 757 L 8 811 L 110 799 L 188 798 L 206 802 L 175 833 L 256 822 L 264 832 L 269 851 L 268 868 L 255 907 L 223 963 L 159 1050 L 242 1000 L 302 969 L 352 950 L 392 945 L 382 1001 L 433 966 L 443 981 L 449 1001 L 452 1024 L 452 1071 L 440 1171 L 487 1102 L 544 1032 L 591 992 L 616 980 L 631 977 L 654 1010 L 681 1063 L 708 1006 L 728 1026 L 755 1061 L 802 1139 L 806 1066 L 815 1003 L 828 957 L 846 924 L 870 930 L 899 942 L 976 988 L 963 923 L 963 886 L 1032 904 L 1128 944 L 1071 862 L 1058 838 L 1047 808 L 1062 805 L 1106 805 L 1180 813 L 1140 775 L 1119 750 L 1105 728 L 1096 705 L 1125 693 L 1183 680 L 1314 667 L 1230 635 L 1178 608 L 1179 605 L 1254 578 L 1170 551 L 1136 534 L 1132 528 L 1139 513 L 1155 492 L 1192 459 L 1251 419 L 1339 369 L 1248 380 L 1160 382 L 1142 378 L 1173 346 L 1103 357 L 1091 357 L 1086 352 L 1079 333 L 1079 316 L 1092 274 L 1122 221 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"></path>
               </svg>
@@ -1418,9 +1496,9 @@
                   </clipPath>
                 </defs>
                 <g clip-path="url(#burstClip2)">
-                  <image class="product-shot shot-1" href="images/new-arrivals/newarrival2-1.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-2" href="images/new-arrivals/newarrival2-2.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-3" href="images/new-arrivals/newarrival2-3.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
+                  <image class="product-shot shot-1" href="images/new-arrivals/newarrival2-1.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-2" href="images/new-arrivals/newarrival2-2.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-3" href="images/new-arrivals/newarrival2-3.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
                 </g>
                 <path class="burst-outline" d="M 1188 130 L 1100 183 L 1041 213 L 988 232 L 956 235 L 957 218 L 966 179 L 914 214 L 905 200 L 900 185 L 895 123 L 908 8 L 857 83 L 810 141 L 784 167 L 758 187 L 737 198 L 716 203 L 692 167 L 667 117 L 643 169 L 638 173 L 594 121 L 546 42 L 540 130 L 531 184 L 517 229 L 501 256 L 453 240 L 415 220 L 370 191 L 384 252 L 385 294 L 316 276 L 220 236 L 272 310 L 291 345 L 301 372 L 286 375 L 242 375 L 168 367 L 200 397 L 228 429 L 247 461 L 251 476 L 208 491 L 164 500 L 104 508 L 33 513 L 120 546 L 170 572 L 162 578 L 95 602 L 185 632 L 215 648 L 214 656 L 196 684 L 158 719 L 103 757 L 8 811 L 110 799 L 188 798 L 206 802 L 175 833 L 256 822 L 264 832 L 269 851 L 268 868 L 255 907 L 223 963 L 159 1050 L 242 1000 L 302 969 L 352 950 L 392 945 L 382 1001 L 433 966 L 443 981 L 449 1001 L 452 1024 L 452 1071 L 440 1171 L 487 1102 L 544 1032 L 591 992 L 616 980 L 631 977 L 654 1010 L 681 1063 L 708 1006 L 728 1026 L 755 1061 L 802 1139 L 806 1066 L 815 1003 L 828 957 L 846 924 L 870 930 L 899 942 L 976 988 L 963 923 L 963 886 L 1032 904 L 1128 944 L 1071 862 L 1058 838 L 1047 808 L 1062 805 L 1106 805 L 1180 813 L 1140 775 L 1119 750 L 1105 728 L 1096 705 L 1125 693 L 1183 680 L 1314 667 L 1230 635 L 1178 608 L 1179 605 L 1254 578 L 1170 551 L 1136 534 L 1132 528 L 1139 513 L 1155 492 L 1192 459 L 1251 419 L 1339 369 L 1248 380 L 1160 382 L 1142 378 L 1173 346 L 1103 357 L 1091 357 L 1086 352 L 1079 333 L 1079 316 L 1092 274 L 1122 221 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"></path>
               </svg>
@@ -1440,9 +1518,9 @@
                   </clipPath>
                 </defs>
                 <g clip-path="url(#burstClip3)">
-                  <image class="product-shot shot-1" href="images/new-arrivals/newarrival3-1.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-2" href="images/new-arrivals/newarrival3-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-3" href="images/new-arrivals/newarrival3-3.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
+                  <image class="product-shot shot-1" href="images/new-arrivals/newarrival3-1.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-2" href="images/new-arrivals/newarrival3-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-3" href="images/new-arrivals/newarrival3-3.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
                 </g>
                 <path class="burst-outline" d="M 1188 130 L 1100 183 L 1041 213 L 988 232 L 956 235 L 957 218 L 966 179 L 914 214 L 905 200 L 900 185 L 895 123 L 908 8 L 857 83 L 810 141 L 784 167 L 758 187 L 737 198 L 716 203 L 692 167 L 667 117 L 643 169 L 638 173 L 594 121 L 546 42 L 540 130 L 531 184 L 517 229 L 501 256 L 453 240 L 415 220 L 370 191 L 384 252 L 385 294 L 316 276 L 220 236 L 272 310 L 291 345 L 301 372 L 286 375 L 242 375 L 168 367 L 200 397 L 228 429 L 247 461 L 251 476 L 208 491 L 164 500 L 104 508 L 33 513 L 120 546 L 170 572 L 162 578 L 95 602 L 185 632 L 215 648 L 214 656 L 196 684 L 158 719 L 103 757 L 8 811 L 110 799 L 188 798 L 206 802 L 175 833 L 256 822 L 264 832 L 269 851 L 268 868 L 255 907 L 223 963 L 159 1050 L 242 1000 L 302 969 L 352 950 L 392 945 L 382 1001 L 433 966 L 443 981 L 449 1001 L 452 1024 L 452 1071 L 440 1171 L 487 1102 L 544 1032 L 591 992 L 616 980 L 631 977 L 654 1010 L 681 1063 L 708 1006 L 728 1026 L 755 1061 L 802 1139 L 806 1066 L 815 1003 L 828 957 L 846 924 L 870 930 L 899 942 L 976 988 L 963 923 L 963 886 L 1032 904 L 1128 944 L 1071 862 L 1058 838 L 1047 808 L 1062 805 L 1106 805 L 1180 813 L 1140 775 L 1119 750 L 1105 728 L 1096 705 L 1125 693 L 1183 680 L 1314 667 L 1230 635 L 1178 608 L 1179 605 L 1254 578 L 1170 551 L 1136 534 L 1132 528 L 1139 513 L 1155 492 L 1192 459 L 1251 419 L 1339 369 L 1248 380 L 1160 382 L 1142 378 L 1173 346 L 1103 357 L 1091 357 L 1086 352 L 1079 333 L 1079 316 L 1092 274 L 1122 221 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"></path>
               </svg>
@@ -1462,9 +1540,9 @@
                   </clipPath>
                 </defs>
                 <g clip-path="url(#burstClip4)">
-                  <image class="product-shot shot-1" href="images/new-arrivals/newarrival4-1.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-2" href="images/new-arrivals/newarrival4-2.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-3" href="images/new-arrivals/newarrival4-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
+                  <image class="product-shot shot-1" href="images/new-arrivals/newarrival4-1.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-2" href="images/new-arrivals/newarrival4-2.jpg" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-3" href="images/new-arrivals/newarrival4-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
                 </g>
                 <path class="burst-outline" d="M 1188 130 L 1100 183 L 1041 213 L 988 232 L 956 235 L 957 218 L 966 179 L 914 214 L 905 200 L 900 185 L 895 123 L 908 8 L 857 83 L 810 141 L 784 167 L 758 187 L 737 198 L 716 203 L 692 167 L 667 117 L 643 169 L 638 173 L 594 121 L 546 42 L 540 130 L 531 184 L 517 229 L 501 256 L 453 240 L 415 220 L 370 191 L 384 252 L 385 294 L 316 276 L 220 236 L 272 310 L 291 345 L 301 372 L 286 375 L 242 375 L 168 367 L 200 397 L 228 429 L 247 461 L 251 476 L 208 491 L 164 500 L 104 508 L 33 513 L 120 546 L 170 572 L 162 578 L 95 602 L 185 632 L 215 648 L 214 656 L 196 684 L 158 719 L 103 757 L 8 811 L 110 799 L 188 798 L 206 802 L 175 833 L 256 822 L 264 832 L 269 851 L 268 868 L 255 907 L 223 963 L 159 1050 L 242 1000 L 302 969 L 352 950 L 392 945 L 382 1001 L 433 966 L 443 981 L 449 1001 L 452 1024 L 452 1071 L 440 1171 L 487 1102 L 544 1032 L 591 992 L 616 980 L 631 977 L 654 1010 L 681 1063 L 708 1006 L 728 1026 L 755 1061 L 802 1139 L 806 1066 L 815 1003 L 828 957 L 846 924 L 870 930 L 899 942 L 976 988 L 963 923 L 963 886 L 1032 904 L 1128 944 L 1071 862 L 1058 838 L 1047 808 L 1062 805 L 1106 805 L 1180 813 L 1140 775 L 1119 750 L 1105 728 L 1096 705 L 1125 693 L 1183 680 L 1314 667 L 1230 635 L 1178 608 L 1179 605 L 1254 578 L 1170 551 L 1136 534 L 1132 528 L 1139 513 L 1155 492 L 1192 459 L 1251 419 L 1339 369 L 1248 380 L 1160 382 L 1142 378 L 1173 346 L 1103 357 L 1091 357 L 1086 352 L 1079 333 L 1079 316 L 1092 274 L 1122 221 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"></path>
               </svg>
@@ -1502,9 +1580,9 @@
                   </clipPath>
                 </defs>
                 <g clip-path="url(#comingSoonBurstClip1)">
-                  <image class="product-shot shot-1" href="images/coming-soon/comingsoon1-1.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-2" href="images/coming-soon/comingsoon1-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-3" href="images/coming-soon/comingsoon1-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
+                  <image class="product-shot shot-1" href="images/coming-soon/comingsoon1-1.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-2" href="images/coming-soon/comingsoon1-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-3" href="images/coming-soon/comingsoon1-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
                 </g>
                 <path class="burst-outline" d="M 1188 130 L 1100 183 L 1041 213 L 988 232 L 956 235 L 957 218 L 966 179 L 914 214 L 905 200 L 900 185 L 895 123 L 908 8 L 857 83 L 810 141 L 784 167 L 758 187 L 737 198 L 716 203 L 692 167 L 667 117 L 643 169 L 638 173 L 594 121 L 546 42 L 540 130 L 531 184 L 517 229 L 501 256 L 453 240 L 415 220 L 370 191 L 384 252 L 385 294 L 316 276 L 220 236 L 272 310 L 291 345 L 301 372 L 286 375 L 242 375 L 168 367 L 200 397 L 228 429 L 247 461 L 251 476 L 208 491 L 164 500 L 104 508 L 33 513 L 120 546 L 170 572 L 162 578 L 95 602 L 185 632 L 215 648 L 214 656 L 196 684 L 158 719 L 103 757 L 8 811 L 110 799 L 188 798 L 206 802 L 175 833 L 256 822 L 264 832 L 269 851 L 268 868 L 255 907 L 223 963 L 159 1050 L 242 1000 L 302 969 L 352 950 L 392 945 L 382 1001 L 433 966 L 443 981 L 449 1001 L 452 1024 L 452 1071 L 440 1171 L 487 1102 L 544 1032 L 591 992 L 616 980 L 631 977 L 654 1010 L 681 1063 L 708 1006 L 728 1026 L 755 1061 L 802 1139 L 806 1066 L 815 1003 L 828 957 L 846 924 L 870 930 L 899 942 L 976 988 L 963 923 L 963 886 L 1032 904 L 1128 944 L 1071 862 L 1058 838 L 1047 808 L 1062 805 L 1106 805 L 1180 813 L 1140 775 L 1119 750 L 1105 728 L 1096 705 L 1125 693 L 1183 680 L 1314 667 L 1230 635 L 1178 608 L 1179 605 L 1254 578 L 1170 551 L 1136 534 L 1132 528 L 1139 513 L 1155 492 L 1192 459 L 1251 419 L 1339 369 L 1248 380 L 1160 382 L 1142 378 L 1173 346 L 1103 357 L 1091 357 L 1086 352 L 1079 333 L 1079 316 L 1092 274 L 1122 221 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"></path>
               </svg>
@@ -1524,9 +1602,9 @@
                   </clipPath>
                 </defs>
                 <g clip-path="url(#comingSoonBurstClip2)">
-                  <image class="product-shot shot-1" href="images/coming-soon/comingsoon2-1.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-2" href="images/coming-soon/comingsoon2-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-3" href="images/coming-soon/comingsoon2-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
+                  <image class="product-shot shot-1" href="images/coming-soon/comingsoon2-1.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-2" href="images/coming-soon/comingsoon2-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-3" href="images/coming-soon/comingsoon2-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
                 </g>
                 <path class="burst-outline" d="M 1188 130 L 1100 183 L 1041 213 L 988 232 L 956 235 L 957 218 L 966 179 L 914 214 L 905 200 L 900 185 L 895 123 L 908 8 L 857 83 L 810 141 L 784 167 L 758 187 L 737 198 L 716 203 L 692 167 L 667 117 L 643 169 L 638 173 L 594 121 L 546 42 L 540 130 L 531 184 L 517 229 L 501 256 L 453 240 L 415 220 L 370 191 L 384 252 L 385 294 L 316 276 L 220 236 L 272 310 L 291 345 L 301 372 L 286 375 L 242 375 L 168 367 L 200 397 L 228 429 L 247 461 L 251 476 L 208 491 L 164 500 L 104 508 L 33 513 L 120 546 L 170 572 L 162 578 L 95 602 L 185 632 L 215 648 L 214 656 L 196 684 L 158 719 L 103 757 L 8 811 L 110 799 L 188 798 L 206 802 L 175 833 L 256 822 L 264 832 L 269 851 L 268 868 L 255 907 L 223 963 L 159 1050 L 242 1000 L 302 969 L 352 950 L 392 945 L 382 1001 L 433 966 L 443 981 L 449 1001 L 452 1024 L 452 1071 L 440 1171 L 487 1102 L 544 1032 L 591 992 L 616 980 L 631 977 L 654 1010 L 681 1063 L 708 1006 L 728 1026 L 755 1061 L 802 1139 L 806 1066 L 815 1003 L 828 957 L 846 924 L 870 930 L 899 942 L 976 988 L 963 923 L 963 886 L 1032 904 L 1128 944 L 1071 862 L 1058 838 L 1047 808 L 1062 805 L 1106 805 L 1180 813 L 1140 775 L 1119 750 L 1105 728 L 1096 705 L 1125 693 L 1183 680 L 1314 667 L 1230 635 L 1178 608 L 1179 605 L 1254 578 L 1170 551 L 1136 534 L 1132 528 L 1139 513 L 1155 492 L 1192 459 L 1251 419 L 1339 369 L 1248 380 L 1160 382 L 1142 378 L 1173 346 L 1103 357 L 1091 357 L 1086 352 L 1079 333 L 1079 316 L 1092 274 L 1122 221 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"></path>
               </svg>
@@ -1546,9 +1624,9 @@
                   </clipPath>
                 </defs>
                 <g clip-path="url(#comingSoonBurstClip3)">
-                  <image class="product-shot shot-1" href="images/coming-soon/comingsoon3-1.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-2" href="images/coming-soon/comingsoon3-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-3" href="images/coming-soon/comingsoon3-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
+                  <image class="product-shot shot-1" href="images/coming-soon/comingsoon3-1.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-2" href="images/coming-soon/comingsoon3-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-3" href="images/coming-soon/comingsoon3-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
                 </g>
                 <path class="burst-outline" d="M 1188 130 L 1100 183 L 1041 213 L 988 232 L 956 235 L 957 218 L 966 179 L 914 214 L 905 200 L 900 185 L 895 123 L 908 8 L 857 83 L 810 141 L 784 167 L 758 187 L 737 198 L 716 203 L 692 167 L 667 117 L 643 169 L 638 173 L 594 121 L 546 42 L 540 130 L 531 184 L 517 229 L 501 256 L 453 240 L 415 220 L 370 191 L 384 252 L 385 294 L 316 276 L 220 236 L 272 310 L 291 345 L 301 372 L 286 375 L 242 375 L 168 367 L 200 397 L 228 429 L 247 461 L 251 476 L 208 491 L 164 500 L 104 508 L 33 513 L 120 546 L 170 572 L 162 578 L 95 602 L 185 632 L 215 648 L 214 656 L 196 684 L 158 719 L 103 757 L 8 811 L 110 799 L 188 798 L 206 802 L 175 833 L 256 822 L 264 832 L 269 851 L 268 868 L 255 907 L 223 963 L 159 1050 L 242 1000 L 302 969 L 352 950 L 392 945 L 382 1001 L 433 966 L 443 981 L 449 1001 L 452 1024 L 452 1071 L 440 1171 L 487 1102 L 544 1032 L 591 992 L 616 980 L 631 977 L 654 1010 L 681 1063 L 708 1006 L 728 1026 L 755 1061 L 802 1139 L 806 1066 L 815 1003 L 828 957 L 846 924 L 870 930 L 899 942 L 976 988 L 963 923 L 963 886 L 1032 904 L 1128 944 L 1071 862 L 1058 838 L 1047 808 L 1062 805 L 1106 805 L 1180 813 L 1140 775 L 1119 750 L 1105 728 L 1096 705 L 1125 693 L 1183 680 L 1314 667 L 1230 635 L 1178 608 L 1179 605 L 1254 578 L 1170 551 L 1136 534 L 1132 528 L 1139 513 L 1155 492 L 1192 459 L 1251 419 L 1339 369 L 1248 380 L 1160 382 L 1142 378 L 1173 346 L 1103 357 L 1091 357 L 1086 352 L 1079 333 L 1079 316 L 1092 274 L 1122 221 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"></path>
               </svg>
@@ -1568,9 +1646,9 @@
                   </clipPath>
                 </defs>
                 <g clip-path="url(#comingSoonBurstClip4)">
-                  <image class="product-shot shot-1" href="images/coming-soon/comingsoon4-1.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-2" href="images/coming-soon/comingsoon4-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
-                  <image class="product-shot shot-3" href="images/coming-soon/comingsoon4-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid meet"></image>
+                  <image class="product-shot shot-1" href="images/coming-soon/comingsoon4-1.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-2" href="images/coming-soon/comingsoon4-2.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
+                  <image class="product-shot shot-3" href="images/coming-soon/comingsoon4-3.png" x="0" y="0" width="1348" height="1180" preserveAspectRatio="xMidYMid slice"></image>
                 </g>
                 <path class="burst-outline" d="M 1188 130 L 1100 183 L 1041 213 L 988 232 L 956 235 L 957 218 L 966 179 L 914 214 L 905 200 L 900 185 L 895 123 L 908 8 L 857 83 L 810 141 L 784 167 L 758 187 L 737 198 L 716 203 L 692 167 L 667 117 L 643 169 L 638 173 L 594 121 L 546 42 L 540 130 L 531 184 L 517 229 L 501 256 L 453 240 L 415 220 L 370 191 L 384 252 L 385 294 L 316 276 L 220 236 L 272 310 L 291 345 L 301 372 L 286 375 L 242 375 L 168 367 L 200 397 L 228 429 L 247 461 L 251 476 L 208 491 L 164 500 L 104 508 L 33 513 L 120 546 L 170 572 L 162 578 L 95 602 L 185 632 L 215 648 L 214 656 L 196 684 L 158 719 L 103 757 L 8 811 L 110 799 L 188 798 L 206 802 L 175 833 L 256 822 L 264 832 L 269 851 L 268 868 L 255 907 L 223 963 L 159 1050 L 242 1000 L 302 969 L 352 950 L 392 945 L 382 1001 L 433 966 L 443 981 L 449 1001 L 452 1024 L 452 1071 L 440 1171 L 487 1102 L 544 1032 L 591 992 L 616 980 L 631 977 L 654 1010 L 681 1063 L 708 1006 L 728 1026 L 755 1061 L 802 1139 L 806 1066 L 815 1003 L 828 957 L 846 924 L 870 930 L 899 942 L 976 988 L 963 923 L 963 886 L 1032 904 L 1128 944 L 1071 862 L 1058 838 L 1047 808 L 1062 805 L 1106 805 L 1180 813 L 1140 775 L 1119 750 L 1105 728 L 1096 705 L 1125 693 L 1183 680 L 1314 667 L 1230 635 L 1178 608 L 1179 605 L 1254 578 L 1170 551 L 1136 534 L 1132 528 L 1139 513 L 1155 492 L 1192 459 L 1251 419 L 1339 369 L 1248 380 L 1160 382 L 1142 378 L 1173 346 L 1103 357 L 1091 357 L 1086 352 L 1079 333 L 1079 316 L 1092 274 L 1122 221 Z" fill="none" stroke="#111111" stroke-width="8" stroke-linejoin="round"></path>
               </svg>
